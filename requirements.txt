@@ -1,0 +1,8 @@
+# Voici les dépendances nécessaires pour faire fonctionner le projet NextBuy 
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+lightgbm
+arrow
