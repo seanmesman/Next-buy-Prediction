@@ -33,7 +33,7 @@ Python 3.12 · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · Light
 ## Lancer le projet
 
 ```bash
-git clone https://github.com/PoulpeHumide/Next-buy-Prediction.git
+git clone https://github.com/seanmesman/Next-buy-Prediction.git
 cd Next-buy-Prediction
 python3 -m venv .venv
 source .venv/bin/activate
