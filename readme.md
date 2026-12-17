@@ -1,142 +1,57 @@
-# NextBuy 
+# NextBuy — Analyse et prédiction des comportements d'achat
 
-## Project Overview
+Projet de data science sur des données réelles de commandes en ligne de supermarché (des millions de lignes, plusieurs centaines de milliers de clients). Objectif : transformer des données brutes en données exploitables, en tirer des enseignements métier, puis construire des modèles de machine learning capables de prédire le comportement des clients.
 
-NextBuy is a data analysis project based on real-world grocery ordering data from millions of customers.
-The goal is to transform uncleaned raw data into clean and useable data to view paterns and create predictive models
+## Résultats clés
 
-Each customer can place one or more orders. Each order contains one or more products.
-Products are grouped into aisles, and aisles are grouped into departments.
+| Question | Modèle retenu | Résultat |
+|---|---|---|
+| Prédire le profil d'achat d'un client (petit / gros acheteur) à partir de son historique | Random Forest | **92,5 % d'accuracy, F1-score 0,93** (contre 86,7 % pour une régression logistique) |
+| Prédire si un produit sera ajouté parmi les premiers du panier | Gradient Boosting | **ROC-AUC 0,75**, seuil de décision optimisé pour équilibrer précision et rappel |
 
----
+## Questions métier traitées
 
-## Business Questions
+- À quels moments les clients commandent-ils ?
+- Quels produits ont la plus forte probabilité d'être recommandés ?
+- Quels produits mettre en avant le samedi ?
+- Quels rayons et départements contiennent le plus (ou le moins) de produits ?
+- Quels produits sont souvent achetés avec le chocolat ?
+- Existe-t-il un lien entre l'heure de commande et la taille du panier ?
+- Peut-on prédire si un produit sera ajouté parmi les premiers articles du panier ?
+- Peut-on prédire le profil d'achat d'un client à partir de son historique ?
 
-This project aims to answer the following questions:
+## Méthodologie
 
-1. **When do customers usually order?**
-2. **Which products have the highest probability of being reordered?**
-3. **Which products should be emphasized on Saturdays?**
-4. **Which aisles and departments have the most (or least) products?**
-5. **What other products do customers frequently order with chocolate?**
-6. **Is there a relationship between the time of order and the cart size?**
-7. **Can we predict whether a product will be added to the shopping cart among the first items?**
-8. **Can we predict the purchase profile of a client from his history?**
----
+1. **Préparation des données** : fusion des 5 fichiers CSV (commandes, produits, rayons, départements, contenus de commande), traitement des valeurs manquantes et des doublons, normalisation des types.
+2. **Analyse exploratoire** : statistiques sur les habitudes d'achat, visualisations (Matplotlib, Seaborn), identification des produits clés et des tendances.
+3. **Modélisation** : au moins deux modèles entraînés, évalués et comparés pour chaque question prédictive (Random Forest, Gradient Boosting, régression logistique, LightGBM), avec pipelines scikit-learn (imputation + classifieur) et gestion du déséquilibre des classes.
 
+## Stack technique
 
-## Setup
+Python 3.12 · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · LightGBM · PyArrow · Jupyter Notebook
 
-### 1. Clone the repository
+## Lancer le projet
+
 ```bash
-git clone https://github.com/EpitechBachelorPromo2028/B-DAT-201-TLS-2-1-nextbuy-7.git
-cd B-DAT-201-TLS-2-1-nextbuy-7
-```
-
-### 2. Create a virtual environment
-```bash
+git clone https://github.com/PoulpeHumide/Next-buy-Prediction.git
+cd Next-buy-Prediction
 python3 -m venv .venv
-source .venv/bin/activate        
-```
-
-### 3. Install dependencies
-```bash
+source .venv/bin/activate
 pip install -r requirements.txt
+jupyter notebook
 ```
 
+Les jeux de données (`aisles.csv`, `departments.csv`, `products.csv`, `orders.csv`, `order_products.csv`) sont à placer dans `datasets-project/datasets/`.
 
-### 4. Run the notebook
-```bash
-jupyter notebook 
+## Structure
+
+```
+├── notebook.ipynb      # Analyse complète, visualisations et modèles
+├── requirements.txt
+└── readme.md
 ```
 
----
+## Auteur
 
-##  Project Structure
-```
-├── notebook.ipynb           
-├── requirements.txt        
-├── README.md                   
-├── .gitignore                  
-└── datasets-project/
-    └── datasets/              
-        ├── aisles.csv
-        ├── departments.csv
-        ├── products.csv
-        ├── orders.csv
-        └── order_products.csv
-```
-
----
-
-## Methodology
-
-### 1. Data Preprocessing
-- Loading and merging the 5 CSV files into a single DataFrame
-- Cleaning missing values and duplicates
-- Standardizing column types and text formats
-
-### 2. Exploratory Data Analysis
-- Statistical analysis of ordering behavior
-- Data visualizations using matplotlib
-- Identification of key products and shopping patterns
-
-### 3. Predictive Models
-- At least 2 ML models built, trained, evaluated and compared
-- Target variable: `reordered` (binary classification)
-
----
-
-## Tech Stack
-
-| Tool | Usage |
-|---|---|
-| Python 3.12 | Main language |
-| Pandas | Data manipulation and preprocessing |
-| NumPy | Numerical computations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical data visualization |
-| Scikit-learn | Machine learning and model evaluation |
-| LightGBM | Gradient boosting model |
-| PyArrow | Parquet file support and columnar data handling |
-| Jupyter Notebook | Interactive analysis |
-
----
-
-## Model Structure
-
-1. **Random Forest Classifier AND Gradient Boosting Classifier for seventh question**
-
-```python
-model = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", GradientBoostingClassifier(
-        n_estimators=300,
-        learning_rate=0.05,
-        max_depth=4,
-        subsample=0.8,
-        min_samples_split=20,
-    ))
-])
-model2 = Pipeline([
-    ("imputer", SimpleImputer(strategy="median")),
-    ("classifier", RandomForestClassifier(
-        n_estimators=400,
-        max_depth=4,
-        min_samples_split=20,
-        random_state=42,
-    ))
-])
-```
-2. **Random Forest Classifier AND Logistic Regression for eighth question**
-
-```python
-rf = RandomForestClassifier(n_estimators=100, max_depth=8, min_samples_leaf=10, n_jobs=-1, random_state=42, class_weight='balanced')
-rf.fit(X_train, y_train)
-y_pred_rf = rf.predict(X_test)
-
-lr = LogisticRegression(max_iter=1000, random_state=42, class_weight='balanced')
-lr.fit(X_train_scaled, y_train)
-y_pred_lr = lr.predict(X_test_scaled)
-```
----
+Sean Mesman — étudiant en 2e année à Epitech Toulouse (développement web, data et IA).
+Projet réalisé dans le cadre du Bachelor Epitech.
