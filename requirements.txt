@@ -1,8 +1,9 @@
-# Voici les dépendances nécessaires pour faire fonctionner le projet NextBuy 
+# Python dependencies for the NextBuy notebook
 pandas
 numpy
 matplotlib
 seaborn
 scikit-learn
-lightgbm
-arrow
+pyarrow
+joblib
+notebook
